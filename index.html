@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Reading Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f5ead2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 900px;
+            min-height: 550px;
+            background-color: #fffaf0;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(91, 62, 32, 0.18);
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* LEFT SIDE */
+
+        .welcome-section {
+            width: 45%;
+            background-color: #e8d3a8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            color: #5b3e20;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            background-color: #f7df8a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #745333;
+        }
+
+        .tagline {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #6b461f;
+        }
+
+        /* RIGHT SIDE */
+
+        .form-section {
+            width: 55%;
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-section h2 {
+            color: #5b3e20;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8a6a45;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #684721;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5bd91;
+            border-radius: 10px;
+            background-color: #fffdf7;
+            color: #5b3e20;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #a87535;
+            box-shadow: 0 0 0 2px rgba(168, 117, 53, 0.12);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 18px;
+            color: #79552f;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0 20px;
+            font-size: 13px;
+        }
+
+        .options a {
+            color: #875c28;
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background-color: #79552f;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #5b3e20;
+        }
+
+        .guest-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            border: 1px solid #a87535;
+            border-radius: 10px;
+            background-color: #fff8df;
+            color: #684721;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .guest-btn:hover {
+            background-color: #f7df8a;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #806346;
+        }
+
+        .switch-text span {
+            color: #79552f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            .container {
+                width: 95%;
+                flex-direction: column;
+            }
+
+            .welcome-section,
+            .form-section {
+                width: 100%;
+            }
+
+            .welcome-section {
+                padding: 30px;
+            }
+
+            .form-section {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT WELCOME SECTION -->
+
+        <div class="welcome-section">
+
+            <div class="logo">
+                📖
+            </div>
+
+            <h1>AI Reading Assistant</h1>
+
+            <p>
+                Your personal AI-powered learning companion
+                for understanding books, exploring concepts,
+                and learning smarter.
+            </p>
+
+            <p class="tagline">
+                Learn smarter. Understand better.
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT FORM SECTION -->
+
+        <div class="form-section">
+
+            <!-- LOGIN FORM -->
+
+            <div id="loginForm">
+
+                <h2>Welcome Back! 👋</h2>
+
+                <p class="subtitle">
+                    Continue your learning journey.
+                </p>
+
+                <div class="input-group">
+
+                    <label>Email / Username</label>
+
+                    <input
+                        type="text"
+                        placeholder="Enter your email or username"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                        >
+
+                        <span
+                            class="show-password"
+                            onclick="togglePassword('loginPassword', this)"
+                        >
+                            👁️
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button class="login-btn">
+                    Login
+                </button>
+
+
+                <button class="guest-btn">
+                    Continue as Guest
+                </button>
+
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <span onclick="showSignup()">
+                        Create Account
+                    </span>
+                </p>
+
+            </div>
+
+
+            <!-- SIGN UP FORM -->
+
+            <div id="signupForm" class="hidden">
+
+                <h2>Create Your Account 🎓</h2>
+
+                <p class="subtitle">
+                    Let's personalize your learning experience.
+                </p>
+
+
+                <div class="input-group">
+
+                    <label>Name</label>
+
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                        >
+
+                        <span
+                            class="show-password"
+                            onclick="togglePassword('signupPassword', this)"
+                        >
+                            👁️
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Education Level / Class</label>
+
+                    <select>
+
+                        <option value="">
+                            Select your class
+                        </option>
+
+                        <option>Class 6</option>
+                        <option>Class 7</option>
+                        <option>Class 8</option>
+                        <option>Class 9</option>
+                        <option>Class 10</option>
+                        <option>Class 11</option>
+                        <option>Class 12</option>
+                        <option>Diploma / Polytechnic</option>
+                        <option>Undergraduate</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Preferred Language</label>
+
+                    <select>
+
+                        <option>English</option>
+                        <option>Hindi</option>
+                        <option>Marathi</option>
+                        <option>Gujarati</option>
+                        <option>Tamil</option>
+                        <option>Telugu</option>
+                        <option>Bengali</option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="login-btn">
+                    Create Account
+                </button>
+
+
+                <p class="switch-text">
+                    Already have an account?
+                    <span onclick="showLogin()">
+                        Login
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function showSignup() {
+
+            document.getElementById("loginForm")
+                .classList.add("hidden");
+
+            document.getElementById("signupForm")
+                .classList.remove("hidden");
+
+        }
+
+
+        function showLogin() {
+
+            document.getElementById("signupForm")
+                .classList.add("hidden");
+
+            document.getElementById("loginForm")
+                .classList.remove("hidden");
+
+        }
+
+
+        function togglePassword(id, icon) {
+
+            const password =
+                document.getElementById(id);
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                icon.textContent = "🙈";
+
+            } else {
+
+                password.type = "password";
+                icon.textContent = "👁️";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
